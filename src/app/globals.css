@@ -1,3 +1,23 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  /* 크림색 → 연한 살구색 배경. 모바일 스크롤에도 고정되도록 별도 레이어로 깝니다. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 70%),
+      linear-gradient(170deg, #fffaf2 0%, #fff1e3 45%, #ffdcc6 100%);
+    transition: opacity 0.3s;
+  }
+
+  .dark body::before {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 190, 150, 0.08), transparent 70%),
+      linear-gradient(170deg, #1c1714 0%, #211915 50%, #2b1d16 100%);
+  }
+}

@@ -13,22 +13,22 @@ export default function ProfileHeader({ name, bio, imageUrl }: Props) {
         <Image
           src={imageUrl}
           alt={`${name} 프로필 사진`}
-          width={144}
-          height={144}
+          width={224}
+          height={224}
           priority
-          className="h-36 w-36 rounded-full object-cover ring-4 ring-white shadow-md dark:ring-gray-800"
+          className="h-28 w-28 rounded-full object-cover ring-4 ring-white/80 shadow-[0_18px_40px_-12px_rgba(150,85,45,0.45)] sm:h-32 sm:w-32 dark:ring-white/10 dark:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)]"
         />
       ) : (
         <div
           aria-hidden
-          className="flex h-36 w-36 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-green-600 text-5xl font-bold text-white ring-4 ring-white shadow-md dark:ring-gray-800"
+          className="flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-amber-200 to-orange-300 text-4xl font-semibold text-white ring-4 ring-white/80 shadow-[0_18px_40px_-12px_rgba(150,85,45,0.45)] sm:h-32 sm:w-32 dark:ring-white/10"
         >
           {name.charAt(0)}
         </div>
       )}
 
-      <h1 className="mt-5 text-2xl font-bold">{name}</h1>
-      <p className="mt-2 text-gray-600 dark:text-gray-400">{bio}</p>
+      <h1 className="mt-6 text-[1.4rem] font-bold tracking-tight">{name}</h1>
+      <p className="mt-2 max-w-xs text-[0.938rem] leading-relaxed text-stone-500 dark:text-stone-400">{bio}</p>
     </section>
   );
 }

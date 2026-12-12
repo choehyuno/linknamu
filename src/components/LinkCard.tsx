@@ -15,15 +15,23 @@ export default function LinkCard({ link }: Props) {
     }
   };
 
+  // mailto: 링크는 새 탭 대신 메일 앱을 바로 엽니다.
+  const isExternal = !link.url.startsWith("mailto:");
+
   return (
     <a
       href={link.url}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
       onClick={recordClick}
       onAuxClick={(e) => e.button === 1 && recordClick()}
-      className="block w-full rounded-xl border border-gray-200 bg-white px-5 py-4 text-center font-medium shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 active:translate-y-0 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-emerald-500"
+      className="relative flex w-full items-center justify-center rounded-2xl border border-white/70 bg-white/45 px-14 py-[1.125rem] text-center text-[0.97rem] font-medium shadow-[0_1px_2px_rgba(120,70,40,0.06),0_10px_30px_-14px_rgba(120,70,40,0.3)] backdrop-blur-xl transition duration-300 ease-out hover:-translate-y-px hover:bg-white/65 hover:shadow-[0_1px_2px_rgba(120,70,40,0.06),0_14px_34px_-14px_rgba(120,70,40,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 active:translate-y-0 dark:border-white/10 dark:bg-white/[0.06] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.6)] dark:hover:bg-white/[0.1]"
     >
+      {link.emoji && (
+        <span aria-hidden className="absolute left-5 text-lg">
+          {link.emoji}
+        </span>
+      )}
       {link.title}
     </a>
   );
