@@ -4,11 +4,16 @@ import type { LinkItem } from "@/data/profile";
 
 type Props = {
   link: LinkItem;
+  /** 화면에 보여 줄 클릭 수 */
+  clicks: number;
+  /** 클릭이 기록될 때 호출됩니다. (화면의 숫자를 바로 1 올리기 위해) */
+  onClick?: () => void;
 };
 
-export default function LinkCard({ link }: Props) {
+export default function LinkCard({ link, clicks, onClick }: Props) {
   // 새 탭이 열리는 것을 막지 않도록 sendBeacon으로 클릭을 조용히 기록합니다.
   const recordClick = () => {
+    onClick?.();
     const url = `/api/clicks/${encodeURIComponent(link.id)}`;
     if (!navigator.sendBeacon?.(url)) {
       fetch(url, { method: "POST", keepalive: true }).catch(() => {});
@@ -33,6 +38,10 @@ export default function LinkCard({ link }: Props) {
         </span>
       )}
       {link.title}
+      <span className="absolute right-5 text-xs font-normal tabular-nums text-stone-400 dark:text-stone-500"
+      >
+        {clicks.toLocaleString("ko-KR")}회
+      </span>
     </a>
   );
 }
